@@ -30,17 +30,22 @@ func TestIsValid(t *testing.T) {
 	a := assert.New(t, false)
 
 	// 网上扒来的身份证，不与现实中的对应。
-	a.True(IsValid([]byte("350303199002033073")))
-	a.True(IsValid([]byte("350303900203307")))
-	a.True(IsValid([]byte("331122197905116239")))
-	a.True(IsValid([]byte("513330199111066159")))
-	a.True(IsValid([]byte("33050219880702447x")))
-	a.True(IsValid([]byte("33050219880702447X")))
-	a.True(IsValid([]byte("330502880702447")))
+	a.True(IsValid([]byte("350303199002033073"))).
+		True(IsValid([]byte("331122197905116239"))).
+		True(IsValid([]byte("513330199111066159"))).
+		True(IsValid([]byte("33050219880702447x"))).
+		True(IsValid([]byte("33050219880702447X"))).
+		True(IsValid([]byte("350321096003237001"))) // 妈祖
 
-	a.False(IsValid([]byte("111111111111111111")))
-	a.False(IsValid([]byte("330502198807024471"))) // 最后一位不正确
-	a.False(IsValid([]byte("33050288070244")))     // 14 位
-	a.False(IsValid([]byte("3305028807024411")))   // 16 位
-	a.False(IsValid([]byte("33050288070244y")))    // 非法字符
+	// 防止 IsValid 修改传入的值
+	val := []byte("33050219880702447x")
+	IsValid(val)
+	a.Equal(val, []byte("33050219880702447x"))
+
+	a.False(IsValid([]byte("111111111111111111"))).
+		False(IsValid([]byte("330502198807024471"))). // 最后一位不正确
+		False(IsValid([]byte("330502198870024471"))). // 日期不正确
+		False(IsValid([]byte("330502198807324471"))). // 日期不正确
+		False(IsValid([]byte("3305028807024411"))).   // 16 位
+		False(IsValid([]byte("33050288070244y")))     // 非法字符
 }

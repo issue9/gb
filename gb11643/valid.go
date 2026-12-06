@@ -1,8 +1,10 @@
-// SPDX-FileCopyrightText: 2022-2025 caixw
+// SPDX-FileCopyrightText: 2022-2026 caixw
 //
 // SPDX-License-Identifier: MIT
 
 package gb11643
+
+import "strconv"
 
 var (
 	// 校验位对应的规则。
@@ -10,21 +12,39 @@ var (
 
 	// 前 17 位号码对应的权值，为一个固定数组。可由 gb11643_test.getWeight() 计算得到。
 	gb11643Weight = []int{7, 9, 10, 5, 8, 4, 2, 1, 6, 3, 7, 9, 10, 5, 8, 4, 2}
+
+	// 每个月的日期最大值
+	dayBounds = []int{
+		0, // 放弃 0
+		31, 29, 31, 30, 31, 30,
+		31, 31, 30, 31, 30, 31,
+	}
 )
 
 // IsValid 判断一个身份证是否符合 gb11643 标准
 func IsValid(val []byte) bool {
-	if len(val) == 15 {
-		// 15 位，只检测是否包含非数字字符。
-		for i := range 15 {
-			if val[i] < '0' || val[i] > '9' {
-				return false
-			}
-		} // end for
-		return true
+	if len(val) != 18 {
+		return false
 	}
 
-	if len(val) != 18 {
+	// 年分
+	if _, err := strconv.Atoi(string(val[6:10])); err != nil {
+		// 不验证年份，比如妈祖的身份证号码
+		return false
+	}
+
+	// 月份
+	month, err := strconv.Atoi(string(val[10:12]))
+	if err != nil {
+		return false
+	} else if month < 1 || month > 12 {
+		return false
+	}
+
+	// 日期
+	if day, err := strconv.Atoi(string(val[12:14])); err != nil {
+		return false
+	} else if day < 1 || day > dayBounds[month] {
 		return false
 	}
 
@@ -32,8 +52,10 @@ func IsValid(val []byte) bool {
 	for i := range 17 {
 		sum += (gb11643Weight[i] * int((val[i] - '0')))
 	}
-	if val[17] == 'X' {
-		val[17] = 'x'
+
+	rslt := val[17] // 复制而不是直接使用 val[17]，防止直接修改 val[17] 的值
+	if rslt == 'X' {
+		rslt = 'x'
 	}
-	return gb11643Map[sum%11] == val[17]
+	return gb11643Map[sum%11] == rslt
 }

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2022-2024 caixw
+// SPDX-FileCopyrightText: 2022-2026 caixw
 //
 // SPDX-License-Identifier: MIT
 
@@ -11,12 +11,7 @@ import (
 	"github.com/issue9/gb"
 )
 
-// 我国现行的身份证号码有两种标准：GB11643-1989、GB11643-1999：
-//
-// GB11643-1989 为一代身份证，从左至右分别为：
-//  ------------------------------------------------------------
-//  | 6 位行政区域代码 | 6 位出生年日期（不含世纪数）| 3 位顺序码 |
-//  ------------------------------------------------------------
+// 我国现行的身份证号码有两种标准：GB11643-1999：
 //
 // GB11643-1999 为二代身份证，从左至右分别为：
 //  ------------------------------------------------------------
@@ -35,32 +30,10 @@ type GB11643 struct {
 
 // Parse 分析身份证信息
 func Parse(bs string) (*GB11643, error) {
-	if !IsValid([]byte(bs)) {
-		return nil, gb.ErrInvalidFormat()
-	}
-
-	switch len(bs) {
-	case 15:
-		return parse15(bs)
-	case 18:
+	if IsValid([]byte(bs)) {
 		return parse18(bs)
-	default:
-		return nil, gb.ErrInvalidFormat()
 	}
-}
-
-func parse15(bs string) (*GB11643, error) {
-	date, err := time.Parse(layout, "19"+bs[6:12])
-	if err != nil {
-		return nil, err
-	}
-
-	return &GB11643{
-		Raw:    bs,
-		Region: bs[:6],
-		Date:   date,
-		IsMale: (bs[14]-'0')%2 == 1,
-	}, nil
+	return nil, gb.ErrInvalidFormat()
 }
 
 func parse18(bs string) (*GB11643, error) {

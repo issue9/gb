@@ -32,24 +32,6 @@ func TestParse(t *testing.T) {
 		Equal(g.Date, date).
 		True(g.IsMale)
 
-	g, err = Parse("330502880702447")
-	a.NotError(err).NotNil(g)
-	date, err = time.Parse(layout, "19880702")
-	a.NotError(err)
-	a.Equal(g.Raw, "330502880702447").
-		Equal(g.Region, "330502").
-		Equal(g.Date, date).
-		True(g.IsMale)
-
-	g, err = Parse("350303900203307")
-	a.NotError(err).NotNil(g)
-	date, err = time.Parse(layout, "19900203")
-	a.NotError(err)
-	a.Equal(g.Raw, "350303900203307").
-		Equal(g.Region, "350303").
-		Equal(g.Date, date).
-		True(g.IsMale)
-
 	g, err = Parse("")
 	a.Error(err).Nil(g)
 }
