@@ -29,6 +29,8 @@ func TestGet(t *testing.T) {
 		Equal(Get("0"), "本人或户主").
 		Equal(Get("9"), "其他").
 		Equal(Get("11"), "夫").
+		Equal(Get("1100"), "夫").
+		Equal(Get("110"), "夫").
 		Equal(Get("112"), "夫之子").
 		Equal(Get("1122"), "夫之长子").
 		Zero(Get("11223"))
