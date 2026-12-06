@@ -47,5 +47,5 @@ func TestIsValid(t *testing.T) {
 		False(IsValid([]byte("330502198870024471"))). // 日期不正确
 		False(IsValid([]byte("330502198807324471"))). // 日期不正确
 		False(IsValid([]byte("3305028807024411"))).   // 16 位
-		False(IsValid([]byte("33050288070244y")))     // 非法字符
+		False(IsValid([]byte("3305021988070244y1")))  // 非法字符
 }

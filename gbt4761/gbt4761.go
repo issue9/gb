@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2025 caixw
+// SPDX-FileCopyrightText: 2025-2026 caixw
 //
 // SPDX-License-Identifier: MIT
 
@@ -8,7 +8,7 @@
 //   - 1 表示基本的关系，值为 1-8；
 //   - 2 表示所有的默认家庭关系；
 //   - 3 表示组合关系，拆为两段，长度分别为 2 和 1，根据长度分别根据 1 和 2 规则查找；
-//   - 4 表示给合关系，拆为两段，长度分别为 2 和 2，根据 2 规则查找；
+//   - 4 表示组合关系，拆为两段，长度分别为 2 和 2，根据 2 规则查找；
 package gbt4761
 
 import "iter"
