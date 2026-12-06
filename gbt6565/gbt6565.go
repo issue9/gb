@@ -54,6 +54,10 @@ func All(level int) iter.Seq2[string, string] {
 //
 // code 必须为一个有效的职业代码
 func Parent(code string) string {
+	if !IsValid(code) {
+		panic("无效的代码")
+	}
+
 	switch {
 	case code[3:] != "00":
 		return code[:3] + "00"

@@ -11,86 +11,89 @@ import (
 )
 
 var nations = []*Nation{
-	{Roman: "Achang", Alpha: "AC", Name: "阿昌族", Numeric: "39"},
-	{Roman: "Bai", Alpha: "BA", Name: "白族", Numeric: "14"},
-	{Roman: "Blang", Alpha: "BL", Name: "布朗族", Numeric: "34"},
-	{Roman: "Bonan", Alpha: "BN", Name: "保安族", Numeric: "47"},
-	{Roman: "Buyei", Alpha: "BY", Name: "布依族", Numeric: "09"},
-	{Roman: "Chosen", Alpha: "CS", Name: "朝鲜族", Numeric: "10"},
-	{Roman: "Dai", Alpha: "DA", Name: "傣族", Numeric: "18"},
-	{Roman: "Daur", Alpha: "DU", Name: "达斡尔族", Numeric: "31"},
-	{Roman: "Deang", Alpha: "DE", Name: "德昂族", Numeric: "46"},
-	{Roman: "Derung", Alpha: "DR", Name: "独龙族", Numeric: "51"},
-	{Roman: "Dong", Alpha: "DO", Name: "侗族", Numeric: "12"},
-	{Roman: "Dongxiang", Alpha: "DX", Name: "东乡族", Numeric: "26"},
-	{Roman: "Ewenki", Alpha: "EW", Name: "鄂温克族", Numeric: "45"},
-	{Roman: "Gaoshan", Alpha: "GS", Name: "高山族", Numeric: "23"},
-	{Roman: "Gelao", Alpha: "GL", Name: "仡佬族", Numeric: "37"},
-	{Roman: "Gin", Alpha: "GI", Name: "京族", Numeric: "49"},
-	{Roman: "Han", Alpha: "HA", Name: "汉族", Numeric: "01"},
-	{Roman: "Hani", Alpha: "HN", Name: "哈尼族", Numeric: "16"},
-	{Roman: "Hezhen", Alpha: "HZ", Name: "赫哲族", Numeric: "53"},
-	{Roman: "Hui", Alpha: "HU", Name: "回族", Numeric: "03"},
-	{Roman: "Jingpo", Alpha: "JP", Name: "景颇族", Numeric: "28"},
-	{Roman: "Jino", Alpha: "JN", Name: "基诺族", Numeric: "56"},
-	{Roman: "Kazak", Alpha: "KZ", Name: "哈萨克族", Numeric: "17"},
-	{Roman: "Kirgiz", Alpha: "KG", Name: "柯尔克孜族", Numeric: "29"},
-	{Roman: "Lahu", Alpha: "LH", Name: "拉祜族", Numeric: "24"},
-	{Roman: "Lhoba", Alpha: "LB", Name: "珞巴族", Numeric: "55"},
-	{Roman: "Li", Alpha: "LI", Name: "黎族", Numeric: "19"},
-	{Roman: "Lisu", Alpha: "LS", Name: "傈僳族", Numeric: "20"},
-	{Roman: "Man", Alpha: "MA", Name: "满族", Numeric: "11"},
-	{Roman: "Maonan", Alpha: "MN", Name: "毛南族", Numeric: "36"},
-	{Roman: "Miao", Alpha: "MH", Name: "苗族", Numeric: "06"},
-	{Roman: "Monba", Alpha: "MB", Name: "门巴族", Numeric: "54"},
-	{Roman: "Mongol", Alpha: "MG", Name: "蒙古族", Numeric: "02"},
-	{Roman: "Mulao", Alpha: "ML", Name: "仫佬族", Numeric: "32"},
-	{Roman: "Naxi", Alpha: "NX", Name: "纳西族", Numeric: "27"},
-	{Roman: "Nu", Alpha: "NU", Name: "怒族", Numeric: "42"},
-	{Roman: "Oroqen", Alpha: "OR", Name: "鄂伦春族", Numeric: "52"},
-	{Roman: "Pumi", Alpha: "PM", Name: "普米族", Numeric: "40"},
-	{Roman: "Qiang", Alpha: "QI", Name: "羌族", Numeric: "33"},
-	{Roman: "Russ", Alpha: "RS", Name: "俄罗斯族", Numeric: "44"},
-	{Roman: "Salar", Alpha: "SL", Name: "撒拉族", Numeric: "35"},
-	{Roman: "She", Alpha: "SH", Name: "畲族", Numeric: "22"},
-	{Roman: "Sui", Alpha: "SU", Name: "水族", Numeric: "25"},
-	{Roman: "Tajik", Alpha: "TA", Name: "塔吉克族", Numeric: "41"},
-	{Roman: "Tatar", Alpha: "TT", Name: "塔塔尔族", Numeric: "50"},
-	{Roman: "Tu", Alpha: "TU", Name: "土族", Numeric: "30"},
-	{Roman: "Tujia", Alpha: "TJ", Name: "土家族", Numeric: "15"},
-	{Roman: "Uygur", Alpha: "UG", Name: "维吾尔族", Numeric: "05"},
-	{Roman: "Uzbek", Alpha: "UZ", Name: "乌孜别克族", Numeric: "43"},
-	{Roman: "Va", Alpha: "VA", Name: "佤族", Numeric: "21"},
-	{Roman: "Xibe", Alpha: "XB", Name: "锡伯族", Numeric: "38"},
-	{Roman: "Yao", Alpha: "YA", Name: "瑶族", Numeric: "13"},
-	{Roman: "Yi", Alpha: "YI", Name: "彝族", Numeric: "07"},
-	{Roman: "Yugur", Alpha: "YG", Name: "裕固族", Numeric: "48"},
-	{Roman: "Zang", Alpha: "ZA", Name: "藏族", Numeric: "04"},
-	{Roman: "Zhuang", Alpha: "ZH", Name: "壮族", Numeric: "08"},
+	{roman: "Achang", alpha: "AC", name: "阿昌族", numeric: "39"},
+	{roman: "Bai", alpha: "BA", name: "白族", numeric: "14"},
+	{roman: "Blang", alpha: "BL", name: "布朗族", numeric: "34"},
+	{roman: "Bonan", alpha: "BN", name: "保安族", numeric: "47"},
+	{roman: "Buyei", alpha: "BY", name: "布依族", numeric: "09"},
+	{roman: "Chosen", alpha: "CS", name: "朝鲜族", numeric: "10"},
+	{roman: "Dai", alpha: "DA", name: "傣族", numeric: "18"},
+	{roman: "Daur", alpha: "DU", name: "达斡尔族", numeric: "31"},
+	{roman: "Deang", alpha: "DE", name: "德昂族", numeric: "46"},
+	{roman: "Derung", alpha: "DR", name: "独龙族", numeric: "51"},
+	{roman: "Dong", alpha: "DO", name: "侗族", numeric: "12"},
+	{roman: "Dongxiang", alpha: "DX", name: "东乡族", numeric: "26"},
+	{roman: "Ewenki", alpha: "EW", name: "鄂温克族", numeric: "45"},
+	{roman: "Gaoshan", alpha: "GS", name: "高山族", numeric: "23"},
+	{roman: "Gelao", alpha: "GL", name: "仡佬族", numeric: "37"},
+	{roman: "Gin", alpha: "GI", name: "京族", numeric: "49"},
+	{roman: "Han", alpha: "HA", name: "汉族", numeric: "01"},
+	{roman: "Hani", alpha: "HN", name: "哈尼族", numeric: "16"},
+	{roman: "Hezhen", alpha: "HZ", name: "赫哲族", numeric: "53"},
+	{roman: "Hui", alpha: "HU", name: "回族", numeric: "03"},
+	{roman: "Jingpo", alpha: "JP", name: "景颇族", numeric: "28"},
+	{roman: "Jino", alpha: "JN", name: "基诺族", numeric: "56"},
+	{roman: "Kazak", alpha: "KZ", name: "哈萨克族", numeric: "17"},
+	{roman: "Kirgiz", alpha: "KG", name: "柯尔克孜族", numeric: "29"},
+	{roman: "Lahu", alpha: "LH", name: "拉祜族", numeric: "24"},
+	{roman: "Lhoba", alpha: "LB", name: "珞巴族", numeric: "55"},
+	{roman: "Li", alpha: "LI", name: "黎族", numeric: "19"},
+	{roman: "Lisu", alpha: "LS", name: "傈僳族", numeric: "20"},
+	{roman: "Man", alpha: "MA", name: "满族", numeric: "11"},
+	{roman: "Maonan", alpha: "MN", name: "毛南族", numeric: "36"},
+	{roman: "Miao", alpha: "MH", name: "苗族", numeric: "06"},
+	{roman: "Monba", alpha: "MB", name: "门巴族", numeric: "54"},
+	{roman: "Mongol", alpha: "MG", name: "蒙古族", numeric: "02"},
+	{roman: "Mulao", alpha: "ML", name: "仫佬族", numeric: "32"},
+	{roman: "Naxi", alpha: "NX", name: "纳西族", numeric: "27"},
+	{roman: "Nu", alpha: "NU", name: "怒族", numeric: "42"},
+	{roman: "Oroqen", alpha: "OR", name: "鄂伦春族", numeric: "52"},
+	{roman: "Pumi", alpha: "PM", name: "普米族", numeric: "40"},
+	{roman: "Qiang", alpha: "QI", name: "羌族", numeric: "33"},
+	{roman: "Russ", alpha: "RS", name: "俄罗斯族", numeric: "44"},
+	{roman: "Salar", alpha: "SL", name: "撒拉族", numeric: "35"},
+	{roman: "She", alpha: "SH", name: "畲族", numeric: "22"},
+	{roman: "Sui", alpha: "SU", name: "水族", numeric: "25"},
+	{roman: "Tajik", alpha: "TA", name: "塔吉克族", numeric: "41"},
+	{roman: "Tatar", alpha: "TT", name: "塔塔尔族", numeric: "50"},
+	{roman: "Tu", alpha: "TU", name: "土族", numeric: "30"},
+	{roman: "Tujia", alpha: "TJ", name: "土家族", numeric: "15"},
+	{roman: "Uygur", alpha: "UG", name: "维吾尔族", numeric: "05"},
+	{roman: "Uzbek", alpha: "UZ", name: "乌孜别克族", numeric: "43"},
+	{roman: "Va", alpha: "VA", name: "佤族", numeric: "21"},
+	{roman: "Xibe", alpha: "XB", name: "锡伯族", numeric: "38"},
+	{roman: "Yao", alpha: "YA", name: "瑶族", numeric: "13"},
+	{roman: "Yi", alpha: "YI", name: "彝族", numeric: "07"},
+	{roman: "Yugur", alpha: "YG", name: "裕固族", numeric: "48"},
+	{roman: "Zang", alpha: "ZA", name: "藏族", numeric: "04"},
+	{roman: "Zhuang", alpha: "ZH", name: "壮族", numeric: "08"},
 }
 
 // Nation 民族信息
 type Nation struct {
-	Roman   string // 罗马字母
-	Alpha   string // 字母表示
-	Name    string // 民族名称
-	Numeric string // 数字表示
+	roman   string
+	alpha   string
+	name    string
+	numeric string
 }
 
-func (n *Nation) from(nation *Nation) *Nation {
-	n.Roman = nation.Roman
-	n.Alpha = nation.Alpha
-	n.Name = nation.Name
-	n.Numeric = nation.Numeric
-	return n
-}
+// Roman 罗马字母表示
+func (n *Nation) Roman() string { return n.roman }
+
+// Alpha 字母表示
+func (n *Nation) Alpha() string { return n.alpha }
+
+// Name 民族名称
+func (n *Nation) Name() string { return n.name }
+
+// Numeric 数字表示
+func (n *Nation) Numeric() string { return n.numeric }
 
 // All 遍历所有民族信息
 func All() iter.Seq[*Nation] {
 	return func(yield func(*Nation) bool) {
-		n := &Nation{}
 		for _, nation := range nations {
-			if !yield(n.from(nation)) {
+			if !yield(nation) {
 				return
 			}
 		}
@@ -116,22 +119,22 @@ func Get(v string) *Nation {
 
 // GetByRoman 通过罗马字母获取民族信息
 func GetByRoman(v string) *Nation {
-	return getValue(func(n *Nation) bool { return n.Roman == v })
+	return getValue(func(n *Nation) bool { return n.roman == v })
 }
 
 // GetByAlpha 通过字母表示获取民族信息
 func GetByAlpha(v string) *Nation {
-	return getValue(func(n *Nation) bool { return n.Alpha == v })
+	return getValue(func(n *Nation) bool { return n.alpha == v })
 }
 
 // GetByName 通过民族名称获取民族信息
 func GetByName(v string) *Nation {
-	return getValue(func(n *Nation) bool { return n.Name == v })
+	return getValue(func(n *Nation) bool { return n.name == v })
 }
 
 // GetByNumeric 通过数字表示获取民族信息
 func GetByNumeric(v string) *Nation {
-	return getValue(func(n *Nation) bool { return n.Numeric == v })
+	return getValue(func(n *Nation) bool { return n.numeric == v })
 }
 
 func getValue(comp func(*Nation) bool) *Nation {
@@ -147,19 +150,19 @@ func IsValid(v string) bool {
 }
 
 func IsValidRoman(v string) bool {
-	return isExists(func(n *Nation) bool { return n.Roman == v })
+	return isExists(func(n *Nation) bool { return n.roman == v })
 }
 
 func IsValidAlpha(v string) bool {
-	return isExists(func(n *Nation) bool { return n.Alpha == v })
+	return isExists(func(n *Nation) bool { return n.alpha == v })
 }
 
 func IsValidName(v string) bool {
-	return isExists(func(n *Nation) bool { return n.Name == v })
+	return isExists(func(n *Nation) bool { return n.name == v })
 }
 
 func IsValidNumeric(v string) bool {
-	return isExists(func(n *Nation) bool { return n.Numeric == v })
+	return isExists(func(n *Nation) bool { return n.numeric == v })
 }
 
 func isExists(comp func(*Nation) bool) bool { return slices.ContainsFunc(nations, comp) }

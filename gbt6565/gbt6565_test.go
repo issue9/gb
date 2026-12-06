@@ -47,6 +47,5 @@ func TestParent(t *testing.T) {
 	a := assert.New(t, false)
 	a.Equal(Parent("10202"), "10200").
 		Equal(Parent("10200"), "10000").
-		Equal(Parent("10000"), "00000").
-		Equal("00000", "00000")
+		Equal(Parent("10000"), "00000")
 }

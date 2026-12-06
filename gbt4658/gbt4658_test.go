@@ -5,6 +5,7 @@
 package gbt4658
 
 import (
+	"maps"
 	"testing"
 
 	"github.com/issue9/assert/v6"
@@ -30,5 +31,5 @@ func TestName(t *testing.T) {
 
 func TestAll(t *testing.T) {
 	a := assert.New(t, false)
-	a.Equal(All(), educations)
+	a.Equal(maps.Collect(All()), educations)
 }

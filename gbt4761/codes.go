@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2025 caixw
+// SPDX-FileCopyrightText: 2025-2026 caixw
 //
 // SPDX-License-Identifier: MIT
 
@@ -22,7 +22,7 @@ var codes = map[string]string{
 	"26": "五子",
 	"27": "养子或继子",
 	"28": "女婿",
-	"29": "其他儿",
+	"29": "其他儿子",
 
 	"30": "女",
 	"31": "独生女",

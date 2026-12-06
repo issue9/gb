@@ -121,7 +121,7 @@ func (g *GB32100) MinistryName() string { return ministries[g.Ministry] }
 // TypeName 返回登记管理部门下的类型名称
 func (g *GB32100) TypeName() string { return types[g.Ministry][g.Type] }
 
-// Ministries 所有可用的登记管理部分
+// Ministries 所有可用的登记管理部门
 func Ministries() iter.Seq2[byte, string] {
 	return func(yield func(byte, string) bool) {
 		for k, v := range ministries {

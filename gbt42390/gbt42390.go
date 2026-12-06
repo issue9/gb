@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2025 caixw
+// SPDX-FileCopyrightText: 2025-2026 caixw
 //
 // SPDX-License-Identifier: MIT
 
@@ -57,6 +57,10 @@ func All(level int) iter.Seq2[string, string] {
 
 // Parent 返回 code 的父级分类
 func Parent(code string) string {
+	if !IsValid(code) {
+		panic("无效的代码")
+	}
+
 	switch {
 	case code[3:] != "00":
 		return code[:3] + "00"
@@ -67,7 +71,7 @@ func Parent(code string) string {
 	}
 }
 
-// Get 获取指定代码表示的家庭关系
+// Get 获取指定代码表示的包装分类代码
 func Get(code string) string { return codes[code] }
 
 // IsValid 验证数据的正确性
