@@ -18,7 +18,7 @@ var validData = []string{
 }
 
 func TestParse(t *testing.T) {
-	a := assert.New(t, false)
+	a := assert.New(t, true)
 
 	g, err := Parse(validData[0])
 	a.NotError(err).NotNil(g)
