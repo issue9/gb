@@ -27,7 +27,7 @@ func IsValid(val []byte) bool {
 	}
 
 	// 保证区域都是数字
-	for _, v := range val[:6] {
+	for _, v := range val[:17] {
 		if v < '0' || v > '9' {
 			return false
 		}
@@ -53,13 +53,6 @@ func IsValid(val []byte) bool {
 	}
 	if day, err := strconv.Atoi(string(val[12:14])); (err != nil) || (day < 1 || day > maxDay) {
 		return false
-	}
-
-	// 15,16,17 位都应该是数值
-	for _, v := range val[14:17] {
-		if v < '0' || v > '9' {
-			return false
-		}
 	}
 
 	sum := 0
