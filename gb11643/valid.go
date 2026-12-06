@@ -16,8 +16,7 @@ var (
 	// 每个月的日期最大值
 	dayBounds = []int{
 		0, // 放弃 0
-		31, 28, 31, 30, 31, 30,
-		31, 31, 30, 31, 30, 31,
+		31, 28, 31, 30, 31, 30 /**/, 31, 31, 30, 31, 30, 31,
 	}
 )
 
@@ -27,10 +26,17 @@ func IsValid(val []byte) bool {
 		return false
 	}
 
+	// 保证区域都是数字
+	for _, v := range val[:6] {
+		if v < '0' || v > '9' {
+			return false
+		}
+	}
+
 	// 年分
 	year, err := strconv.Atoi(string(val[6:10]))
-	if err != nil {
-		// 不验证年份，比如妈祖的身份证号码
+	if err != nil || year <= 0 {
+		// 只要 4 位数的年份都应该是有效的，比如妈祖的身份证号码。
 		return false
 	}
 
@@ -47,6 +53,13 @@ func IsValid(val []byte) bool {
 	}
 	if day, err := strconv.Atoi(string(val[12:14])); (err != nil) || (day < 1 || day > maxDay) {
 		return false
+	}
+
+	// 15,16,17 位都应该是数值
+	for _, v := range val[14:17] {
+		if v < '0' || v > '9' {
+			return false
+		}
 	}
 
 	sum := 0

@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: MIT
 
-// Package gb11643 解析身分证详情
+// Package gb11643 解析身份证详情
 package gb11643
 
 import (
