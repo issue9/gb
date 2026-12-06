@@ -37,11 +37,7 @@ func Parse(bs string) (*GB11643, error) {
 }
 
 func parse18(bs string) (*GB11643, error) {
-	date, err := time.Parse(layout, bs[6:14])
-	if err != nil {
-		return nil, err
-	}
-
+	date, _ := time.Parse(layout, bs[6:14]) // 由 IsValid 保证日期是准确的
 	return &GB11643{
 		Raw:    bs,
 		Region: bs[:6],

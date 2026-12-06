@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2022-2025 caixw
+// SPDX-FileCopyrightText: 2022-2026 caixw
 //
 // SPDX-License-Identifier: MIT
 
@@ -32,7 +32,11 @@ func IsValid(bs []byte) bool {
 
 	t := 0
 	for i := range 17 {
-		t += codeIndexes[bs[i]] * factors[i]
+		if v, found := codeIndexes[bs[i]]; found {
+			t += v * factors[i]
+		} else {
+			return false
+		}
 	}
 	t = 31 - (t % 31)
 	return t == codeIndexes[bs[17]]
