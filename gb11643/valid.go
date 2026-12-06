@@ -16,7 +16,7 @@ var (
 	// 每个月的日期最大值
 	dayBounds = []int{
 		0, // 放弃 0
-		31, 29, 31, 30, 31, 30,
+		31, 28, 31, 30, 31, 30,
 		31, 31, 30, 31, 30, 31,
 	}
 )
@@ -28,23 +28,24 @@ func IsValid(val []byte) bool {
 	}
 
 	// 年分
-	if _, err := strconv.Atoi(string(val[6:10])); err != nil {
+	year, err := strconv.Atoi(string(val[6:10]))
+	if err != nil {
 		// 不验证年份，比如妈祖的身份证号码
 		return false
 	}
 
 	// 月份
 	month, err := strconv.Atoi(string(val[10:12]))
-	if err != nil {
-		return false
-	} else if month < 1 || month > 12 {
+	if (err != nil) || (month < 1 || month > 12) {
 		return false
 	}
 
 	// 日期
-	if day, err := strconv.Atoi(string(val[12:14])); err != nil {
-		return false
-	} else if day < 1 || day > dayBounds[month] {
+	maxDay := dayBounds[month]
+	if month == 2 && (year%400 == 0 || (year%4 == 0 && year%100 != 0)) {
+		maxDay = 29
+	}
+	if day, err := strconv.Atoi(string(val[12:14])); (err != nil) || (day < 1 || day > maxDay) {
 		return false
 	}
 

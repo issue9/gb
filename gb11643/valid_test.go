@@ -33,6 +33,7 @@ func TestIsValid(t *testing.T) {
 	a.True(IsValid([]byte("350303199002033073"))).
 		True(IsValid([]byte("331122197905116239"))).
 		True(IsValid([]byte("513330199111066159"))).
+		True(IsValid([]byte("110101200002297711"))). // 闰年
 		True(IsValid([]byte("33050219880702447x"))).
 		True(IsValid([]byte("33050219880702447X"))).
 		True(IsValid([]byte("350321096003237001"))) // 妈祖
