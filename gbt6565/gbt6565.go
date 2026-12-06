@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2025 caixw
+// SPDX-FileCopyrightText: 2025-2026 caixw
 //
 // SPDX-License-Identifier: MIT
 
@@ -12,7 +12,7 @@ import (
 
 // All 遍历所有职业
 //
-// level 表示分类re级别，0 表示所有，1 表示大类，2 表示中类
+// level 表示分类的级别，0 表示所有，1 表示大类，2 表示中类
 func All(level int) iter.Seq2[string, string] {
 	switch level {
 	case 0:

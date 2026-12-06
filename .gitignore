@@ -23,3 +23,12 @@ go.work.sum
 
 # env file
 .env
+
+# ide / os
+.DS_Store
+.idea/
+.fleet/
+.vscode/
+.vs/
+.zed/
+*.swp

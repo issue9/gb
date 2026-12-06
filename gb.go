@@ -1,9 +1,9 @@
-// SPDX-FileCopyrightText: 2025 caixw
+// SPDX-FileCopyrightText: 2025-2026 caixw
 //
 // SPDX-License-Identifier: MIT
 
-//go:generate web locale -l=und -m -f=yaml ./
-//go:generate web update-locale -src=./locales/und.yaml -dest=./locales/zh.yaml
+//go:generate gomsgs extract -l=und -m -f=yaml ./
+//go:generate gomsgs update -src=./locales/und.yaml -dest=./locales/zh.yaml
 
 // Package gb 国标代码
 package gb

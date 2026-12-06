@@ -1,6 +1,6 @@
 languages:
-    - und
+- und
 messages:
-    - key: invalid format
-      message:
-        msg: invalid format
+- key: invalid format
+  message:
+    msg: invalid format

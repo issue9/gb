@@ -1,11 +1,13 @@
-// SPDX-FileCopyrightText: 2025 caixw
+// SPDX-FileCopyrightText: 2025-2026 caixw
 //
 // SPDX-License-Identifier: MIT
 
 // Package gbt4658 GB/T 4658-2006 学历代码
 package gbt4658
 
-import "maps"
+import (
+	"iter"
+)
 
 var educations = map[string]string{
 	"10": "研究生教育",
@@ -59,7 +61,15 @@ var educations = map[string]string{
 }
 
 // All 返回所有学历代码
-func All() map[string]string { return maps.Clone(educations) }
+func All() iter.Seq2[string, string] {
+	return func(yield func(string, string) bool) {
+		for k, v := range educations {
+			if !yield(k, v) {
+				return
+			}
+		}
+	}
+}
 
 // IsValid 验证数据的正确性
 func IsValid(id string) bool {
@@ -68,6 +78,4 @@ func IsValid(id string) bool {
 }
 
 // Name 获取 ID 对应的名称
-func Name(id string) string {
-	return educations[id]
-}
+func Name(id string) string { return educations[id] }

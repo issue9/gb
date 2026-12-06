@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2025 caixw
+// SPDX-FileCopyrightText: 2025-2026 caixw
 //
 // SPDX-License-Identifier: MIT
 
@@ -162,6 +162,4 @@ func IsValidNumeric(v string) bool {
 	return isExists(func(n *Nation) bool { return n.Numeric == v })
 }
 
-func isExists(comp func(*Nation) bool) bool {
-	return slices.IndexFunc(nations, comp) >= 0
-}
+func isExists(comp func(*Nation) bool) bool { return slices.ContainsFunc(nations, comp) }

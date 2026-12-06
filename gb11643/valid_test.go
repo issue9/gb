@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2022-2025 caixw
+// SPDX-FileCopyrightText: 2022-2026 caixw
 //
 // SPDX-License-Identifier: MIT
 
@@ -8,7 +8,7 @@ import (
 	"math"
 	"testing"
 
-	"github.com/issue9/assert/v4"
+	"github.com/issue9/assert/v6"
 )
 
 // 计算各个数值位对应的系数值。

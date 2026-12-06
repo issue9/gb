@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2022-2024 caixw
+// SPDX-FileCopyrightText: 2022-2026 caixw
 //
 // SPDX-License-Identifier: MIT
 
@@ -6,7 +6,7 @@
 package gb32100
 
 import (
-	"maps"
+	"iter"
 
 	"github.com/issue9/gb"
 )
@@ -122,7 +122,23 @@ func (g *GB32100) MinistryName() string { return ministries[g.Ministry] }
 func (g *GB32100) TypeName() string { return types[g.Ministry][g.Type] }
 
 // Ministries 所有可用的登记管理部分
-func Ministries() map[byte]string { return maps.Clone(ministries) }
+func Ministries() iter.Seq2[byte, string] {
+	return func(yield func(byte, string) bool) {
+		for k, v := range ministries {
+			if !yield(k, v) {
+				return
+			}
+		}
+	}
+}
 
 // MinistryTypes 指定管理部分下的可用分类信息
-func MinistryTypes(ministry byte) map[byte]string { return maps.Clone(types[ministry]) }
+func MinistryTypes(ministry byte) iter.Seq2[byte, string] {
+	return func(yield func(byte, string) bool) {
+		for k, v := range types[ministry] {
+			if !yield(k, v) {
+				return
+			}
+		}
+	}
+}
