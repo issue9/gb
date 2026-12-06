@@ -34,15 +34,15 @@ func IsValid(val []byte) bool {
 	}
 
 	// 年分
-	year, err := strconv.Atoi(string(val[6:10]))
-	if err != nil || year <= 0 {
+	year, _ := strconv.Atoi(string(val[6:10])) // 上面已经限制为数字了，此处就不用处理 err
+	if year <= 0 {
 		// 只要 4 位数的年份都应该是有效的，比如妈祖的身份证号码。
 		return false
 	}
 
 	// 月份
-	month, err := strconv.Atoi(string(val[10:12]))
-	if (err != nil) || (month < 1 || month > 12) {
+	month, _ := strconv.Atoi(string(val[10:12]))
+	if month < 1 || month > 12 {
 		return false
 	}
 
@@ -51,7 +51,7 @@ func IsValid(val []byte) bool {
 	if month == 2 && (year%400 == 0 || (year%4 == 0 && year%100 != 0)) {
 		maxDay = 29
 	}
-	if day, err := strconv.Atoi(string(val[12:14])); (err != nil) || (day < 1 || day > maxDay) {
+	if day, _ := strconv.Atoi(string(val[12:14])); day < 1 || day > maxDay {
 		return false
 	}
 

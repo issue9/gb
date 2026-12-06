@@ -52,7 +52,7 @@ func Get(code string) string {
 		return codes[code]
 	case 3, 4:
 		if name1 := Get(code[:2]); name1 != "" {
-			if code2 := code[2:]; code2 != "00" && code2 != "0" {
+			if code2 := code[2:]; code2[0] != '0' {
 				if name2 := Get(code2); name2 != "" {
 					return name1 + "之" + name2
 				}

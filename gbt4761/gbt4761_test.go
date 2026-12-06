@@ -31,6 +31,7 @@ func TestGet(t *testing.T) {
 		Equal(Get("11"), "夫").
 		Equal(Get("1100"), "夫").
 		Equal(Get("110"), "夫").
+		Equal(Get("1101"), "夫").
 		Equal(Get("112"), "夫之子").
 		Equal(Get("1122"), "夫之长子").
 		Zero(Get("11223"))
