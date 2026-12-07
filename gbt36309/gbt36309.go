@@ -393,7 +393,7 @@ func All(level int) iter.Seq2[string, string] { return codes.All(level) }
 // Parent 返回 code 的父级分类
 func Parent(code string) string { return codes.Parent(code) }
 
-// Get 获取指定代码表示的包装分类代码
+// Get 获取指定代码表示的名称
 func Get(code string) string { return codes.Get(code) }
 
 // IsValid 验证数据的正确性

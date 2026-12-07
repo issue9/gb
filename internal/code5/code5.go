@@ -46,7 +46,7 @@ func (c Code5) All(level int) iter.Seq2[string, string] {
 	case 2:
 		return func(yield func(string, string) bool) {
 			for k, v := range c {
-				if !strings.HasSuffix(k, "00") || k[1:3] == "00" {
+				if !strings.HasSuffix(k, "00") || strings.HasSuffix(k, "0000") {
 					continue
 				}
 
