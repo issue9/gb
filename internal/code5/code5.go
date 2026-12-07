@@ -10,6 +10,9 @@ import (
 	"strings"
 )
 
+// Code5 表示长度为 5 且包含上下级关系的代码
+//
+// 一级为 1 位，二级为 2 位，三级为 2 位
 type Code5 map[string]string
 
 // All 遍历所有代码
